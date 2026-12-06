@@ -40,6 +40,8 @@ jobs:
             git push
           fi
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Stage public site files
         run: |
           mkdir -p _site/photos
@@ -50,16 +52,3 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Prefer branch-based Pages from main
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" \
-            -f build_type='legacy' \
-            -f 'source[branch]=main' \
-            -f 'source[path]=/' || \
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" \
-            -f build_type='legacy' \
-            -f 'source[branch]=main' \
-            -f 'source[path]=/'
